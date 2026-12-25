@@ -28,6 +28,8 @@
   <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5l10.5-2v12.5"/><circle class="f" cx="6.3" cy="17.8" r="3"/><circle class="f" cx="16.8" cy="15.8" r="3"/></symbol>
   <symbol id="i-weather" viewBox="0 0 24 24"><path d="M8.5 3v1.5M3 8.5h1.5M4.6 4.6l1.1 1.1M12.4 4.6l-1.1 1.1M5.6 11a3.6 3.6 0 0 1 6.2-3.6"/><path d="M9 20h8.5a3.9 3.9 0 0 0 .4-7.8 5.6 5.6 0 0 0-10.7 1A3.5 3.5 0 0 0 9 20z"/></symbol>
   <symbol id="i-tray" viewBox="0 0 24 24"><path d="M12 3v9m-3.5-3.5L12 12l3.5-3.5M3 14h5l1.5 2.5h5L16 14h5v4.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m13 10-9 9 2 2 9-9M10.5 6.5 15 2.8c2.5.2 4.5 1.7 5.5 3.7l-2 .5 3 3-3.5 3.5-7.5-7z"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 2.5c3.5 2.5 4.5 6 4.5 9.5v4h-9v-4c0-3.5 1-7 4.5-9.5zM7.5 11.5 4.5 15v4l3-2M16.5 11.5l3 3.5v4l-3-2M12 19v3"/><circle class="f" cx="12" cy="9.5" r="1.6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="10"/><path class="cut" d="m7.5 12.5 3 3 6-6.5"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path class="f" d="M10.3 3.5 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.5a2 2 0 0 0-3.4 0z"/><path class="cut" d="M12 9v5M12 17.3v.1"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path class="f" d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2z"/></symbol>
@@ -44,6 +46,7 @@
   <nav aria-label="Main">
     <a class="brand" href="#top">Islet</a>
     <a class="wide" href="#add-ons">Add-ons</a>
+    <a class="wide" href="#store">Store</a>
     <a class="wide" href="#install">Install</a>
   </nav>
   <div>
@@ -173,6 +176,55 @@
       <li><div class="shot" data-widget="timer" aria-hidden="true"></div><h3>Timer</h3><p>One click to start.</p></li>
       <li><div class="shot" data-widget="shelf" aria-hidden="true"></div><h3>File Shelf</h3><p>Drag files in, drag them out later.</p></li>
     </ul>
+  </section>
+
+  <section class="wrap store" id="store" aria-labelledby="store-title">
+    <h2 id="store-title">Something missing? Install it.</h2>
+    <p>The Add-on Store has what others built. Try it here: install one and watch the island at the top of this page.</p>
+    <div class="panels">
+      <article class="panel noon">
+        <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
+        <div class="about">
+          <h3>Add-on Store</h3>
+          <p>Get what you need, uninstall what you don’t.</p>
+          <ul>
+            <li>Cannot read your files</li>
+            <li>Only connects where it says</li>
+            <li>Read by a person before it is listed</li>
+          </ul>
+        </div>
+        <div class="shot glass">
+          <ul class="offers">
+            <li>
+              <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-rocket"/></svg>
+              <div><b>Next Launch</b><span>Counts down to the next rocket launch.</span><small>Connects to ll.thespacedevs.com</small></div>
+              <button data-install="launch" data-name="Next Launch" aria-label="Install Next Launch">Install</button>
+            </li>
+            <li>
+              <svg class="tile-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-hammer"/></svg>
+              <div><b>GitHub Actions</b><span>Follows the latest workflow run.</span><small>Connects to api.github.com</small></div>
+              <button data-install="actions" data-name="GitHub Actions" aria-label="Install GitHub Actions">Install</button>
+            </li>
+          </ul>
+        </div>
+      </article>
+      <article class="build">
+        <div>
+          <h3>Or build your own</h3>
+          <p>An add-on is one small JavaScript file and a description. Try it on your Mac, then open a pull request to share it with everyone.</p>
+          <a class="button" href="https://github.com/Dizzle-code/Islet-Addons">How to submit</a>
+        </div>
+        <pre tabindex="0" aria-label="Example of an add-on"><code>async function refresh(islet) {
+  const machine = await islet.fetchJSON(
+    "https://api.example.com/coffee");
+  return {
+    status: "Coffee is ready",
+    value: machine.cups + " cups",
+    level: "done",  <i>// turns the island green</i>
+  };
+}</code></pre>
+      </article>
+    </div>
   </section>
 
   <section class="install" id="install" aria-labelledby="install-title">

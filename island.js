@@ -82,6 +82,14 @@
     return minutes < 60 ? `${minutes}m` : `${Math.floor(minutes / 60)}h ${String(minutes % 60).padStart(2, "0")}m`;
   };
 
+  /// How the app draws community add-ons: something large and a few rows.
+  const extra = (title, detail, picture, rows, wide) => {
+    const list = `<div class="rows">${rows.map(([label, value]) =>
+      `<span>${label}<b style="${value === "failure" ? `color:${red}` : ""}">${value}</b></span>`).join("")}</div>`;
+    return wide ? `<div class="row extra"><div class="grow">${heading(title, detail)}<div class="picture">${picture}</div></div>${list}</div>`
+      : `${heading(title, detail)}<div class="row extra">${picture}${list}</div>`;
+  };
+
   const widgets = {
     printer: wide => {
       const heats = meter("Nozzle", "220°", 0.73, heat) + meter("Bed", "60°", 0.55, heat);
@@ -140,6 +148,10 @@
       <div class="controls start">${round("pause", 28, true)}${round("skip", 28)}${round("reset", 28)}</div></div></div>`,
     timer: () => `${heading("Timer", "Ready")}<div class="presets">${[5, 15, 45].map(minutes =>
       `<span class="round"><b>${minutes}</b><em>min</em></span>`).join("")}</div>`,
+    launch: wide => extra("Sample Mission", "Sample Rocket", `<b class="large">27h 40m</b>`,
+      [["Sample Mission", "27h 40m"], ["Weather Satellite", "3 days"], ["Crew Flight", "6 days"]], wide),
+    actions: wide => extra("website", "Tests #812 success", ring(0.8, 78, "8/10"),
+      [["Tests", "success"], ["Build", "success"], ["Lint", "failure"]], wide),
     shelf: () => `<div class="shelf"><div>${["case.3mf", "photo.png", "notes.txt"].map(name =>
       `<span><svg viewBox="0 0 38 38" aria-hidden="true"><path fill="#e8e9ea" d="M8 3h15l8 8v24H8z"/><path fill="#b4b8bb" d="M23 3v8h8z"/>
         <path stroke="#8b9094" stroke-width="2" d="M13 18h13M13 23h13M13 28h8"/></svg>${name}</span>`).join("")}</div>
@@ -187,9 +199,17 @@
   let isHeld = false;
   let hoverTimer;
 
-  panel.innerHTML = `<div class="tabs">${tabs.map(([id, symbol, title]) =>
-    `<button data-page="${id}" aria-label="${title}">${icon(symbol)}<span>${title}</span></button>`).join("")}</div>
-    <div class="page"></div>`;
+  /// Installed in the store further down the page.
+  const extras = [["launch", "rocket", "Next Launch"], ["actions", "hammer", "GitHub Actions"]];
+  const installed = new Set();
+
+  panel.innerHTML = `<div class="tabs"></div><div class="page"></div>`;
+  const tabBar = panel.querySelector(".tabs");
+  function drawTabs() {
+    tabBar.innerHTML = [...tabs, ...extras.filter(([id]) => installed.has(id))].map(([id, symbol, title]) =>
+      `<button data-page="${id}" aria-label="${title}">${icon(symbol)}<span>${title}</span></button>`).join("");
+  }
+  drawTabs();
   const content = panel.querySelector(".page");
 
   function drawPage() {
@@ -206,6 +226,9 @@
       if (button.dataset.page === id) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     }
+    // On a phone not every tab fits.
+    const current = tabBar.querySelector("[aria-current]");
+    tabBar.scrollLeft = current.offsetLeft + current.offsetWidth - tabBar.clientWidth;
     drawPage();
   }
 
@@ -384,6 +407,30 @@
   story.addEventListener("focusin", () => setTimeout(() => {
     if (story.contains(document.activeElement) && parts[0].words.style.opacity < 1) scrollTo({ top: 0 });
   }));
+
+  // MARK: Store
+
+  for (const button of document.querySelectorAll("[data-install]")) {
+    button.addEventListener("click", () => {
+      const { install: id, name } = button.dataset;
+      const isNew = !installed.has(id);
+      if (isNew) installed.add(id); else installed.delete(id);
+      button.textContent = isNew ? "Uninstall" : "Install";
+      button.classList.toggle("is-installed", isNew);
+      button.setAttribute("aria-label", `${button.textContent} ${name}`);
+      document.getElementById("say").textContent = `${name} ${isNew ? "is now in the island at the top" : "was uninstalled"}`;
+      drawTabs();
+      if (!isNew) {
+        close();
+        showPage("home");
+        return;
+      }
+      if (isOpen) showPage(id); else open(id);
+      // Stays open until a click elsewhere, as after a click on the island.
+      isPinned = true;
+      pill.inert = true;
+    });
+  }
 
   // MARK: Rest of the page
 
