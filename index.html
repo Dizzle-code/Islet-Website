@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Islet: a Dynamic Island for your Mac</title>
+<meta name="description" content="Islet sits at the top of your Mac's screen and shows what your 3D printer, home servers and coding agents are doing. Free and open source.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#dfe2e4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1d1f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="download.js" defer></script>
+<script src="island.js" defer></script>
+</head>
+<body>
+
+<!-- Symbols drawn for this page, 24 by 24 -->
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path class="f" d="M12 3 2.5 11.2h2.6V20a1 1 0 0 0 1 1h4v-6h3.8v6h4a1 1 0 0 0 1-1v-8.8h2.6z"/></symbol>
+  <symbol id="i-printer" viewBox="0 0 24 24"><path d="m12 2.8 8 4.5v9.4l-8 4.5-8-4.5V7.3zM4 7.3l8 4.6 8-4.6M12 11.9v9.3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M12 7.5h5M12 16.5h5"/></symbol>
+  <symbol id="i-agent" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m7 9 3 3-3 3M13 15h4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m7.5 7-5 5 5 5M16.5 7l5 5-5 5M14 4.5l-4 15"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 17.5V5l10.5-2v12.5"/><circle class="f" cx="6.3" cy="17.8" r="3"/><circle class="f" cx="16.8" cy="15.8" r="3"/></symbol>
+  <symbol id="i-weather" viewBox="0 0 24 24"><path d="M8.5 3v1.5M3 8.5h1.5M4.6 4.6l1.1 1.1M12.4 4.6l-1.1 1.1M5.6 11a3.6 3.6 0 0 1 6.2-3.6"/><path d="M9 20h8.5a3.9 3.9 0 0 0 .4-7.8 5.6 5.6 0 0 0-10.7 1A3.5 3.5 0 0 0 9 20z"/></symbol>
+  <symbol id="i-tray" viewBox="0 0 24 24"><path d="M12 3v9m-3.5-3.5L12 12l3.5-3.5M3 14h5l1.5 2.5h5L16 14h5v4.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="10"/><path class="cut" d="m7.5 12.5 3 3 6-6.5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path class="f" d="M10.3 3.5 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.5a2 2 0 0 0-3.4 0z"/><path class="cut" d="M12 9v5M12 17.3v.1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path class="f" d="M7 4.2v15.6a1 1 0 0 0 1.5.9l12.6-7.8a1 1 0 0 0 0-1.8L8.5 3.3A1 1 0 0 0 7 4.2z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect class="f" x="5.5" y="4" width="4.6" height="16" rx="1.3"/><rect class="f" x="13.9" y="4" width="4.6" height="16" rx="1.3"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path class="f" d="M2.5 6.5v11a.8.8 0 0 0 1.2.7l8.3-5.5v4.8a.8.8 0 0 0 1.2.7l8.3-5.5a.8.8 0 0 0 0-1.4l-8.3-5.5a.8.8 0 0 0-1.2.7v4.8L3.7 5.8a.8.8 0 0 0-1.2.7z"/></symbol>
+  <symbol id="i-skip" viewBox="0 0 24 24"><path class="f" d="M5 5v14a1 1 0 0 0 1.5.8L17 13v6h2.6V5H17v6L6.5 4.2A1 1 0 0 0 5 5z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4.5V10h5.5M4.5 10a8 8 0 1 1-.5 4"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 24 24"><circle class="f" cx="5" cy="12" r="2.2"/><circle class="f" cx="12" cy="12" r="2.2"/><circle class="f" cx="19" cy="12" r="2.2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path class="f" d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11 4.5a1.5 1.5 0 0 1 3 0V11 5.5a1.5 1.5 0 0 1 3 0V12 8.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1c-3 0-4.5-1.5-6-4l-2.3-3.7a1.5 1.5 0 0 1 2.5-1.6z"/></symbol>
+</svg>
+
+<header class="bar">
+  <nav aria-label="Main">
+    <a class="brand" href="#top">Islet</a>
+    <a class="wide" href="#add-ons">Add-ons</a>
+    <a class="wide" href="#install">Install</a>
+  </nav>
+  <div>
+    <a href="https://github.com/Dizzle-code/Islet">GitHub</a>
+    <time class="wide" id="clock"></time>
+  </div>
+</header>
+
+<!-- Filled by island.js. Not inside the bar: its blur would hide the page from the island's glass. -->
+<div class="island" id="island" data-phase="running" role="region" aria-label="Islet demo with sample data">
+  <button class="pill" id="pill" aria-expanded="false" aria-controls="open"></button>
+  <div class="open" id="open" inert></div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <p class="hint"><span class="can-hover">Hover over the island</span><span class="no-hover">Tap the island</span></p>
+    <div class="intro">
+      <h1>Islet</h1>
+      <p class="lead">A Dynamic Island for your Mac that keeps an eye on your 3D printer, your servers and your coding agents.</p>
+      <div class="get" data-get>
+        <a class="button" data-link aria-disabled="true">Download</a>
+        <button class="button" data-retry hidden>Try again</button>
+        <p class="meta" data-meta>Looking up the latest version…</p>
+      </div>
+      <noscript><p>The download button needs JavaScript. You can also get the ZIP file from the <a href="https://github.com/Dizzle-code/Islet/releases/latest">latest release on GitHub</a>.</p></noscript>
+      <p class="needs">Free and open source. Needs macOS 14 or later and a Mac with Apple silicon.</p>
+    </div>
+    <svg class="sea" viewBox="0 0 1440 520" aria-hidden="true">
+      <path class="far" d="M0 306c90-6 150-22 250-24 90-2 130 16 220 20 80 3 130-10 210-6 90 4 150 34 260 34v4H0z"/>
+      <path class="near" d="M0 318c60-6 120-14 200-12 110 3 170 24 290 24v4H0z"/>
+      <rect class="water1" y="330" width="1440" height="190"/>
+      <path class="water2" d="M0 392c180-14 300 8 480 4s300-22 500-14 300 16 460 4v134H0z"/>
+      <path class="water3" d="M0 462c220-16 360 10 620 4s480-20 820-2v56H0z"/>
+      <!-- Reflection -->
+      <path class="mirror" d="M944 392h372l-30 12H980zM1010 414h250l-26 9h-196zM1070 434h140l-20 7h-100z"/>
+      <path class="glint" d="M1112 452h54M1096 470h34M1140 486h40"/>
+      <!-- Islet -->
+      <path class="rock" d="M916 392c26-22 58-24 84-44 22-18 44-24 78-26l110-2c36 2 54 18 82 34 28 14 58 18 76 38z"/>
+      <path class="rock-light" d="M1188 320c36 2 54 18 82 34 28 14 58 18 76 38h-92c-10-26-44-42-66-72z"/>
+      <path class="rock-edge" d="M1000 348c22-18 44-24 78-26l110-2"/>
+      <!-- Cottage -->
+      <path class="wall" d="M1036 322v-32h52v32z"/><path class="wall-light" d="M1088 322v-32h14v32z"/>
+      <path class="roof" d="m1030 292 14-20h50l14 20z"/><path class="lamp" d="M1052 300h10v11h-10z"/>
+      <!-- Lighthouse -->
+      <path class="tower" d="m1118 322 10-172h40l10 172z"/>
+      <path class="tower-light" d="m1156 322-4-172h16l10 172z"/>
+      <path class="band" d="m1121.4 264 2.8-48h47.6l2.8 48z"/>
+      <path class="band-light" d="m1154.6 264-1.1-48h18.3l2.8 48z"/>
+      <path class="iron" d="M1118 142h60v9h-60zM1130 106h36v36h-36zM1124 106c4-16 14-22 24-24 10 2 20 8 24 24zM1146.5 66h3v18h-3z"/>
+      <path class="lamp" d="M1134 110h28v28h-28z"/><path class="pane" d="M1148 110v28"/>
+      <path class="rail" d="M1114 128h68M1118 128v14M1178 128v14"/>
+    </svg>
+  </section>
+
+  <section class="states" aria-labelledby="states-title">
+    <div class="wrap">
+      <h2 id="states-title">Small until something happens</h2>
+      <p>Pick a state and watch the island at the top of this page.</p>
+      <div class="state-row" id="states">
+        <button data-set="idle" aria-pressed="false"><span class="mini idle"></span><b>Idle</b><span>A black pill, or nothing at all</span></button>
+        <button data-set="running" aria-pressed="true"><span class="mini running"></span><b>Running</b><span>Time left and progress</span></button>
+        <button data-set="done" aria-pressed="false"><span class="mini done"></span><b>Done</b><span>Green for four seconds</span></button>
+        <button data-set="error" aria-pressed="false"><span class="mini error"></span><b>Error</b><span>Red until you have looked</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap addons" id="add-ons" aria-labelledby="add-ons-title">
+    <h2 id="add-ons-title">Everything is an add-on</h2>
+    <p>All of them are off at first. Switch on the ones you need. What you see here is sample data.</p>
+    <ul class="tiles">
+      <li class="double"><div class="shot" data-widget="printer" aria-hidden="true"></div><h3>3D Printer</h3><p>Follows a Bambu Lab printer over your network. Read only, it never sends commands.</p></li>
+      <li><div class="shot" data-widget="server" aria-hidden="true"></div><h3>Home Server</h3><p>Taller bars are slower answers. Red after two failed checks in a row.</p></li>
+      <li><div class="shot" data-widget="claude" aria-hidden="true"></div><h3>Claude Code</h3><p>Shows which sessions are working, and turns green when one is done.</p></li>
+      <li><div class="shot" data-widget="codex" aria-hidden="true"></div><h3>Codex</h3><p>The same for Codex. Not tested with a real installation yet.</p></li>
+      <li><div class="shot" data-widget="music" aria-hidden="true"></div><h3>Now Playing</h3><p>For Apple Music and Spotify. Spotify is not tested yet.</p></li>
+      <li><div class="shot" data-widget="calendar" aria-hidden="true"></div><h3>Calendar</h3><p>Your next events, announced shortly before they start.</p></li>
+      <li><div class="shot" data-widget="weather" aria-hidden="true"></div><h3>Weather</h3><p>Now and the next days, for a place you choose.</p></li>
+      <li><div class="shot" data-widget="system" aria-hidden="true"></div><h3>System Monitor</h3><p>Processor, memory and disk of this Mac.</p></li>
+      <li><div class="shot" data-widget="pomodoro" aria-hidden="true"></div><h3>Pomodoro</h3><p>Focus and breaks in turn, with a long break after a few rounds.</p></li>
+      <li><div class="shot" data-widget="timer" aria-hidden="true"></div><h3>Timer</h3><p>Three durations of your choice, one click to start.</p></li>
+      <li><div class="shot" data-widget="shelf" aria-hidden="true"></div><h3>File Shelf</h3><p>Drag files onto the island, drag copies out later.</p></li>
+    </ul>
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-title">
+    <div class="wrap">
+      <p class="started" id="started" hidden></p>
+      <h2 id="install-title" tabindex="-1">macOS will block Islet the first time</h2>
+      <p class="why">Islet is not notarized, which means Apple has not checked it. macOS refuses to open such apps until you allow them yourself. This is how you do that.</p>
+      <ol class="steps">
+        <li>
+          <div class="scene drag" aria-hidden="true">
+            <span><img src="assets/icon-256.png" alt="" width="88" height="88">Islet</span>
+            <svg class="arrow" viewBox="0 0 60 24"><path d="M2 12h52m-9-9 9 9-9 9"/></svg>
+            <span><svg class="folder" viewBox="0 0 88 88"><path class="back" d="M8 24a6 6 0 0 1 6-6h19l8 8h33a6 6 0 0 1 6 6v36H8z"/><path class="front" d="M8 34h72v32a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/></svg>Applications</span>
+          </div>
+          <h3>Unzip and move it</h3>
+          <p>Double-click the ZIP file, then drag Islet into your Applications folder.</p>
+        </li>
+        <li>
+          <div class="scene" aria-hidden="true">
+            <div class="alert">
+              <svg viewBox="0 0 24 24"><use href="#i-alert"/></svg>
+              <b>“Islet” Not Opened</b>
+              <small>Apple could not verify that “Islet” is free of malware.</small>
+              <span class="key">Done</span><span>Move to Trash</span>
+            </div>
+          </div>
+          <h3>Open it, then close the message</h3>
+          <p>macOS shows a warning like this one. Click Done, not Move to Trash. The wording depends on your macOS version.</p>
+        </li>
+        <li>
+          <div class="scene" aria-hidden="true">
+            <div class="settings">
+              <b>Privacy &amp; Security</b>
+              <div><i></i><i></i><i></i></div>
+              <p><small>“Islet” was blocked to protect your Mac.</small><span class="key">Open Anyway</span></p>
+            </div>
+          </div>
+          <h3>Click “Open Anyway”</h3>
+          <p>Go to System Settings &gt; Privacy &amp; Security and scroll down. macOS asks once more and wants your password or Touch ID.</p>
+        </li>
+      </ol>
+      <p class="then">Islet has no Dock icon. Look at the top of your screen and in the menu bar, then switch on your first add-on.</p>
+      <div class="again">
+        <div class="get" data-get>
+          <a class="button dark" data-link aria-disabled="true">Download</a>
+          <button class="button dark" data-retry hidden>Try again</button>
+          <p class="meta" data-meta>Looking up the latest version…</p>
+        </div>
+        <p>Rather not allow it? <a href="https://github.com/Dizzle-code/Islet">Read the source code</a> and <a href="https://github.com/Dizzle-code/Islet#build-and-run">build it yourself</a>.</p>
+      </div>
+      <p class="sum" id="sum" hidden>SHA-256 of the ZIP file, to compare: <code></code></p>
+    </div>
+  </section>
+
+  <section class="wrap facts" aria-labelledby="facts-title">
+    <h2 id="facts-title">Before you download</h2>
+    <div>
+      <h3>What you need</h3>
+      <ul>
+        <li><b>macOS 14</b> or later</li>
+        <li><b>Apple silicon.</b> Macs with an Intel processor do not work</li>
+        <li><b>macOS 26</b> for Liquid Glass. Before that, the open island is solid black</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What is not tested yet</h3>
+      <ul>
+        <li><b>Macs with a notch.</b> The layout exists, but was only checked with rendered images</li>
+        <li><b>Spotify</b> with the real app</li>
+        <li><b>Codex</b> with a real installation</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/icon-256.png" alt="" width="56" height="56" loading="lazy">
+    <ul>
+      <li><a href="https://github.com/Dizzle-code/Islet">Source code on GitHub</a></li>
+      <li><a href="https://github.com/Dizzle-code/Islet/blob/main/LICENSE">MIT License</a></li>
+      <li><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></li>
+    </ul>
+    <p>No tracking and no cookies. This page asks GitHub for the latest version, so GitHub sees your IP address. The answer is kept in this tab for ten minutes. Islet is an independent project, not affiliated with Apple or any other company named here.</p>
+  </div>
+</footer>
+<p class="hidden" id="say" role="status"></p>
+</body>
+</html>
