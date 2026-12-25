@@ -11,6 +11,8 @@
     retry: spot.querySelector("[data-retry]"),
     meta: spot.querySelector("[data-meta]"),
   }));
+  /// Folded until someone downloads or asks for them.
+  const steps = document.getElementById("steps");
   const say = document.getElementById("say");
   let release = null;
   let isLoading = false;
@@ -107,11 +109,17 @@
       const started = document.getElementById("started");
       started.textContent = `${release.name} is downloading. Before you open it:`;
       started.hidden = false;
+      steps.open = true;
       const title = document.getElementById("install-title");
       title.focus({ preventScroll: true });
       document.getElementById("install").scrollIntoView();
     });
   }
+
+  for (const link of document.querySelectorAll('a[href="#install"]')) {
+    link.addEventListener("click", () => { steps.open = true; });
+  }
+  if (location.hash === "#install") steps.open = true;
 
   // A page left open for long asks again when someone comes back to it.
   document.addEventListener("visibilitychange", () => {

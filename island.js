@@ -150,7 +150,7 @@
     const current = print.share;
     print.share = 0.64;
     for (const tile of document.querySelectorAll("[data-widget]")) {
-      const isWide = isWideScreen.matches && tile.closest(".double") !== null;
+      const isWide = isWideScreen.matches && "wide" in tile.dataset;
       tile.innerHTML = widgets[tile.dataset.widget](isWide);
     }
     print.share = current;

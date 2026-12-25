@@ -292,18 +292,45 @@ button.round:hover { background: rgb(255 255 255 / .34); }
 /* Add-ons */
 .addons > p { margin-top: 12px; color: var(--quiet); }
 .addons { padding-block: clamp(64px, 8vw, 110px); }
-.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px 24px; margin-top: 38px; }
+
+/* The three main ones, each at its time of day */
+.panels { display: grid; gap: 24px; margin-top: 38px; }
+.panel {
+  position: relative; overflow: hidden; border-radius: 36px; padding: 44px; min-height: 340px; color: #fff;
+  display: grid; grid-template-columns: minmax(250px, 1fr) minmax(0, 2.1fr); gap: 44px; align-items: center;
+  background: linear-gradient(var(--top), var(--low));
+}
+.panel.morning { --top: #1f4f69; --low: #6fa0b8; --ridge3: #3f7089; --ridge2: #2c586e; --ridge1: #183a4b; }
+.panel.dusk { --top: #39465a; --low: #b06a50; --ridge3: #8a625f; --ridge2: #574a57; --ridge1: #2a2b37; }
+.panel.night { --top: #1d2b38; --low: #587083; --ridge3: #344958; --ridge2: #22333f; --ridge1: #111b24; }
+.panel .land { top: auto; bottom: -1px; }
+.about, .glass { position: relative; }
+.about h3 { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -.025em; font-weight: 700; }
+.about p { margin-top: 10px; font-size: 18px; line-height: 1.4; }
+.about ul { margin-top: 18px; font-size: 16px; line-height: 1.4; }
+.about li { padding-block: 8px; border-top: 1px solid rgb(255 255 255 / .28); }
+
+.rest { margin-top: 64px; font-size: 26px; letter-spacing: -.02em; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; margin-top: 22px; }
 .double { grid-column: span 2; }
-.shot { height: 176px; padding: 26px 28px; border-radius: 28px; color: #fff; background: #000; font-size: 12px; line-height: 1.25; margin-bottom: 16px; }
+.shot { height: 176px; padding: 26px 24px; border-radius: 28px; color: #fff; background: #000; font-size: 12px; line-height: 1.25; margin-bottom: 14px; }
+.shot.glass {
+  height: 210px; margin: 0; padding: 30px 28px; box-shadow: inset 0 -1px 0 rgb(255 255 255 / .4);
+  background: linear-gradient(#000 76%, rgb(0 0 0 / .62) 88%, rgb(0 0 0 / .1));
+  -webkit-backdrop-filter: blur(4px) brightness(1.08); backdrop-filter: blur(4px) brightness(1.08);
+}
 .tiles p { margin-top: 3px; font-size: 16px; line-height: 1.45; color: var(--quiet); max-width: 46ch; }
 
 /* Install */
-.install { background: var(--accent); color: #131416; padding-block: clamp(56px, 7vw, 100px); }
+.install { background: var(--accent); color: #131416; padding-block: clamp(48px, 5vw, 72px); }
 .install h2 { max-width: 15em; outline: 0; }
 .install :focus-visible:not(h2) { outline-color: #000; }
 .started { margin-bottom: 18px; font-weight: 650; font-size: 19px; overflow-wrap: anywhere; }
 .why { margin-top: 16px; max-width: 62ch; font-size: 19px; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 38px; counter-reset: step; }
+.install details { margin-top: 22px; }
+.install summary { width: fit-content; font-size: 17px; font-weight: 650; cursor: pointer; }
+.install details[open] summary { display: none; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: step; }
 .steps h3::before { counter-increment: step; content: counter(step) ". "; }
 .steps li > p { margin-top: 4px; font-size: 16px; }
 .scene {
@@ -350,6 +377,7 @@ footer p { font-size: 15px; color: #a9aeb2; max-width: 62ch; justify-self: end; 
 
 @media (max-width: 960px) {
   .tiles { grid-template-columns: repeat(2, 1fr); }
+  .panel { grid-template-columns: 1fr; gap: 28px; padding: 32px; }
   .steps { grid-template-columns: 1fr; max-width: 520px; }
   .facts { grid-template-columns: 1fr 1fr; } .facts h2 { grid-column: 1 / -1; }
   footer .wrap { grid-template-columns: auto 1fr; } footer p { grid-column: 1 / -1; justify-self: start; }
@@ -362,8 +390,16 @@ footer p { font-size: 15px; color: #a9aeb2; max-width: 62ch; justify-self: end; 
   .columns > div { flex: 0 0 82%; scroll-snap-align: start; }
 }
 @media (max-width: 600px) {
-  .tiles, .facts { grid-template-columns: 1fr; }
-  .double { grid-column: auto; }
+  .facts { grid-template-columns: 1fr; }
+  /* A row to swipe through, otherwise the phone page gets very long */
+  .tiles {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto;
+    margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory; scrollbar-width: none;
+  }
+  .tiles li { scroll-snap-align: start; } .double { grid-column: auto; }
+  .panel { padding: 24px 16px 16px; border-radius: 28px; } .about { padding-inline: 8px; }
+  .shot.glass { padding-inline: 20px; }
 }
 
 @media (max-height: 800px), (max-width: 719px) { .more { display: none; } }

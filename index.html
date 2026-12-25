@@ -65,10 +65,12 @@
       <i class="stars"></i>
       <i class="sun"></i>
       <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
+        <g id="land">
         <path class="ridge3" d="M0 240V150c70-10 120-52 190-58 80-6 120 40 200 44 90 4 130-36 220-34 100 2 150 52 250 50 90-2 130-60 220-66 90-4 130 44 200 50 60 6 100-18 160-24v128z"/>
         <path class="ridge2" d="M0 240v-66c60-26 110-34 170-22 70 14 110 50 190 60 60 8 100 10 150 28zM860 240c60-10 110-18 170-44 70-30 120-74 200-76 90-2 130 40 210 46v74z"/>
         <path class="ridge1" d="M0 240v-34c50-14 90-12 140 2 50 12 90 22 150 32zM1090 240c50-8 80-26 130-34 80-12 140 4 220-14v48z"/>
         <path class="ridge1" d="m58 210 13-46 13 46zM86 212l10-34 10 34zM1318 204l14-50 14 50zM1350 202l11-38 11 38zM1292 206l9-30 9 30z"/>
+        </g>
       </svg>
       <div class="sea"><i class="glints"></i></div>
       <svg class="more" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
@@ -120,18 +122,56 @@
   <section class="wrap addons" id="add-ons" aria-labelledby="add-ons-title">
     <h2 id="add-ons-title">Everything is an add-on</h2>
     <p>All of them are off at first. Switch on the ones you need. What you see here is sample data.</p>
+    <div class="panels">
+      <article class="panel morning">
+        <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
+        <div class="about">
+          <h3>3D Printer</h3>
+          <p>Follows a Bambu Lab printer over your own network.</p>
+          <ul>
+            <li>Finds the printer by itself</li>
+            <li>Read only, it never sends commands</li>
+            <li>Time, layers and temperatures</li>
+          </ul>
+        </div>
+        <div class="shot glass" data-widget="printer" data-wide aria-hidden="true"></div>
+      </article>
+      <article class="panel dusk">
+        <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
+        <div class="about">
+          <h3>Home Server</h3>
+          <p>Asks your servers whether they are still there.</p>
+          <ul>
+            <li>Taller bars are slower answers</li>
+            <li>Red after two failed checks in a row</li>
+            <li>Works with any TCP port</li>
+          </ul>
+        </div>
+        <div class="shot glass" data-widget="server" data-wide aria-hidden="true"></div>
+      </article>
+      <article class="panel night">
+        <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
+        <div class="about">
+          <h3>Claude Code and Codex</h3>
+          <p>Shows which sessions are working and which are done.</p>
+          <ul>
+            <li>Turns green when one is finished</li>
+            <li>Leaves the tools’ settings alone</li>
+            <li>Codex is not tested with a real installation yet</li>
+          </ul>
+        </div>
+        <div class="shot glass" data-widget="claude" data-wide aria-hidden="true"></div>
+      </article>
+    </div>
+    <h3 class="rest">And for the rest of the day</h3>
     <ul class="tiles">
-      <li class="double"><div class="shot" data-widget="printer" aria-hidden="true"></div><h3>3D Printer</h3><p>Follows a Bambu Lab printer over your network. Read only, it never sends commands.</p></li>
-      <li><div class="shot" data-widget="server" aria-hidden="true"></div><h3>Home Server</h3><p>Taller bars are slower answers. Red after two failed checks in a row.</p></li>
-      <li><div class="shot" data-widget="claude" aria-hidden="true"></div><h3>Claude Code</h3><p>Shows which sessions are working, and turns green when one is done.</p></li>
-      <li><div class="shot" data-widget="codex" aria-hidden="true"></div><h3>Codex</h3><p>The same for Codex. Not tested with a real installation yet.</p></li>
-      <li><div class="shot" data-widget="music" aria-hidden="true"></div><h3>Now Playing</h3><p>For Apple Music and Spotify. Spotify is not tested yet.</p></li>
-      <li><div class="shot" data-widget="calendar" aria-hidden="true"></div><h3>Calendar</h3><p>Your next events, announced shortly before they start.</p></li>
-      <li><div class="shot" data-widget="weather" aria-hidden="true"></div><h3>Weather</h3><p>Now and the next days, for a place you choose.</p></li>
-      <li><div class="shot" data-widget="system" aria-hidden="true"></div><h3>System Monitor</h3><p>Processor, memory and disk of this Mac.</p></li>
-      <li><div class="shot" data-widget="pomodoro" aria-hidden="true"></div><h3>Pomodoro</h3><p>Focus and breaks in turn, with a long break after a few rounds.</p></li>
-      <li><div class="shot" data-widget="timer" aria-hidden="true"></div><h3>Timer</h3><p>Three durations of your choice, one click to start.</p></li>
-      <li><div class="shot" data-widget="shelf" aria-hidden="true"></div><h3>File Shelf</h3><p>Drag files onto the island, drag copies out later.</p></li>
+      <li class="double"><div class="shot" data-widget="music" data-wide aria-hidden="true"></div><h3>Now Playing</h3><p>Apple Music and Spotify. Spotify is not tested yet.</p></li>
+      <li><div class="shot" data-widget="calendar" aria-hidden="true"></div><h3>Calendar</h3><p>Your next events.</p></li>
+      <li><div class="shot" data-widget="weather" aria-hidden="true"></div><h3>Weather</h3><p>For a place you choose.</p></li>
+      <li><div class="shot" data-widget="system" aria-hidden="true"></div><h3>System Monitor</h3><p>Processor, memory, disk.</p></li>
+      <li><div class="shot" data-widget="pomodoro" aria-hidden="true"></div><h3>Pomodoro</h3><p>Focus and breaks in turn.</p></li>
+      <li><div class="shot" data-widget="timer" aria-hidden="true"></div><h3>Timer</h3><p>One click to start.</p></li>
+      <li><div class="shot" data-widget="shelf" aria-hidden="true"></div><h3>File Shelf</h3><p>Drag files in, drag them out later.</p></li>
     </ul>
   </section>
 
@@ -139,7 +179,9 @@
     <div class="wrap">
       <p class="started" id="started" hidden></p>
       <h2 id="install-title" tabindex="-1">macOS will block Islet the first time</h2>
-      <p class="why">Islet is not notarized, which means Apple has not checked it. macOS refuses to open such apps until you allow them yourself. This is how you do that.</p>
+      <p class="why">Apple has not checked Islet (it is not notarized), so you have to allow it once yourself. That takes three steps.</p>
+      <details id="steps">
+      <summary>Show the steps</summary>
       <ol class="steps">
         <li>
           <div class="scene drag" aria-hidden="true">
@@ -148,7 +190,7 @@
             <span><svg class="folder" viewBox="0 0 88 88"><path class="back" d="M8 24a6 6 0 0 1 6-6h19l8 8h33a6 6 0 0 1 6 6v36H8z"/><path class="front" d="M8 34h72v32a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/></svg>Applications</span>
           </div>
           <h3>Unzip and move it</h3>
-          <p>Double-click the ZIP file, then drag Islet into your Applications folder.</p>
+          <p>Double-click the ZIP file and drag Islet into Applications.</p>
         </li>
         <li>
           <div class="scene" aria-hidden="true">
@@ -160,7 +202,7 @@
             </div>
           </div>
           <h3>Open it, then close the message</h3>
-          <p>macOS shows a warning like this one. Click Done, not Move to Trash. The wording depends on your macOS version.</p>
+          <p>Click Done, not Move to Trash. The wording depends on your macOS version.</p>
         </li>
         <li>
           <div class="scene" aria-hidden="true">
@@ -171,10 +213,11 @@
             </div>
           </div>
           <h3>Click “Open Anyway”</h3>
-          <p>Go to System Settings &gt; Privacy &amp; Security and scroll down. macOS asks once more and wants your password or Touch ID.</p>
+          <p>It is in System Settings &gt; Privacy &amp; Security, further down. Confirm with your password or Touch ID.</p>
         </li>
       </ol>
       <p class="then">Islet has no Dock icon. Look at the top of your screen and in the menu bar, then switch on your first add-on.</p>
+      </details>
       <div class="again">
         <div class="get" data-get>
           <a class="button dark" data-link aria-disabled="true">Download</a>
