@@ -59,58 +59,63 @@
 </div>
 
 <main id="top">
-  <section class="hero">
-    <p class="hint"><span class="can-hover">Hover over the island</span><span class="no-hover">Tap the island</span></p>
-    <div class="intro">
-      <h1>Islet</h1>
-      <p class="lead">A Dynamic Island for your Mac that keeps an eye on your 3D printer, your servers and your coding agents.</p>
-      <div class="get" data-get>
-        <a class="button" data-link aria-disabled="true">Download</a>
-        <button class="button" data-retry hidden>Try again</button>
-        <p class="meta" data-meta>Looking up the latest version…</p>
-      </div>
-      <noscript><p>The download button needs JavaScript. You can also get the ZIP file from the <a href="https://github.com/Dizzle-code/Islet/releases/latest">latest release on GitHub</a>.</p></noscript>
-      <p class="needs">Free and open source. Needs macOS 14 or later and a Mac with Apple silicon.</p>
-    </div>
-    <svg class="sea" viewBox="0 0 1440 520" aria-hidden="true">
-      <path class="far" d="M0 306c90-6 150-22 250-24 90-2 130 16 220 20 80 3 130-10 210-6 90 4 150 34 260 34v4H0z"/>
-      <path class="near" d="M0 318c60-6 120-14 200-12 110 3 170 24 290 24v4H0z"/>
-      <rect class="water1" y="330" width="1440" height="190"/>
-      <path class="water2" d="M0 392c180-14 300 8 480 4s300-22 500-14 300 16 460 4v134H0z"/>
-      <path class="water3" d="M0 462c220-16 360 10 620 4s480-20 820-2v56H0z"/>
-      <!-- Reflection -->
-      <path class="mirror" d="M944 392h372l-30 12H980zM1010 414h250l-26 9h-196zM1070 434h140l-20 7h-100z"/>
-      <path class="glint" d="M1112 452h54M1096 470h34M1140 486h40"/>
-      <!-- Islet -->
-      <path class="rock" d="M916 392c26-22 58-24 84-44 22-18 44-24 78-26l110-2c36 2 54 18 82 34 28 14 58 18 76 38z"/>
-      <path class="rock-light" d="M1188 320c36 2 54 18 82 34 28 14 58 18 76 38h-92c-10-26-44-42-66-72z"/>
-      <path class="rock-edge" d="M1000 348c22-18 44-24 78-26l110-2"/>
-      <!-- Cottage -->
-      <path class="wall" d="M1036 322v-32h52v32z"/><path class="wall-light" d="M1088 322v-32h14v32z"/>
-      <path class="roof" d="m1030 292 14-20h50l14 20z"/><path class="lamp" d="M1052 300h10v11h-10z"/>
-      <!-- Lighthouse -->
-      <path class="tower" d="m1118 322 10-172h40l10 172z"/>
-      <path class="tower-light" d="m1156 322-4-172h16l10 172z"/>
-      <path class="band" d="m1121.4 264 2.8-48h47.6l2.8 48z"/>
-      <path class="band-light" d="m1154.6 264-1.1-48h18.3l2.8 48z"/>
-      <path class="iron" d="M1118 142h60v9h-60zM1130 106h36v36h-36zM1124 106c4-16 14-22 24-24 10 2 20 8 24 24zM1146.5 66h3v18h-3z"/>
-      <path class="lamp" d="M1134 110h28v28h-28z"/><path class="pane" d="M1148 110v28"/>
-      <path class="rail" d="M1114 128h68M1118 128v14M1178 128v14"/>
-    </svg>
-  </section>
+  <!-- The island stays in place while a day goes by. island.js reads the scenes from data-scene. -->
+  <div class="story" id="story">
+    <div class="behind"><div class="stage" id="stage" data-scene="start" aria-hidden="true">
+      <i class="stars"></i>
+      <i class="sun"></i>
+      <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
+        <path class="ridge3" d="M0 240V150c70-10 120-52 190-58 80-6 120 40 200 44 90 4 130-36 220-34 100 2 150 52 250 50 90-2 130-60 220-66 90-4 130 44 200 50 60 6 100-18 160-24v128z"/>
+        <path class="ridge2" d="M0 240v-66c60-26 110-34 170-22 70 14 110 50 190 60 60 8 100 10 150 28zM860 240c60-10 110-18 170-44 70-30 120-74 200-76 90-2 130 40 210 46v74z"/>
+        <path class="ridge1" d="M0 240v-34c50-14 90-12 140 2 50 12 90 22 150 32zM1090 240c50-8 80-26 130-34 80-12 140 4 220-14v48z"/>
+        <path class="ridge1" d="m58 210 13-46 13 46zM86 212l10-34 10 34zM1318 204l14-50 14 50zM1350 202l11-38 11 38zM1292 206l9-30 9 30z"/>
+      </svg>
+      <div class="sea"><i class="glints"></i></div>
+      <svg class="more" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg>
+    </div></div>
 
-  <section class="states" aria-labelledby="states-title">
-    <div class="wrap">
-      <h2 id="states-title">Small until something happens</h2>
-      <p>Pick a state and watch the island at the top of this page.</p>
-      <div class="state-row" id="states">
-        <button data-set="idle" aria-pressed="false"><span class="mini idle"></span><b>Idle</b><span>A black pill, or nothing at all</span></button>
-        <button data-set="running" aria-pressed="true"><span class="mini running"></span><b>Running</b><span>Time left and progress</span></button>
-        <button data-set="done" aria-pressed="false"><span class="mini done"></span><b>Done</b><span>Green for four seconds</span></button>
-        <button data-set="error" aria-pressed="false"><span class="mini error"></span><b>Error</b><span>Red until you have looked</span></button>
+    <section class="part" data-scene="start">
+      <div class="words">
+        <h1><span>Your print is done.</span> <span>You didn’t have to check.</span></h1>
+        <p class="lead">Islet is a Dynamic Island for your Mac. It keeps an eye on your 3D printer, your servers and your coding agents.</p>
+        <div class="get" data-get>
+          <a class="button" data-link aria-disabled="true">Download</a>
+          <button class="button" data-retry hidden>Try again</button>
+          <p class="meta" data-meta>Looking up the latest version…</p>
+        </div>
+        <noscript><p>The download button needs JavaScript. You can also get the ZIP file from the <a href="https://github.com/Dizzle-code/Islet/releases/latest">latest release on GitHub</a>.</p></noscript>
+        <p class="needs">Free and open source. Needs macOS 14 or later and a Mac with Apple silicon.</p>
       </div>
-    </div>
-  </section>
+    </section>
+    <section class="part" data-scene="print">
+      <div class="words">
+        <time>09:10</time>
+        <h2>Start a print and walk away.</h2>
+        <p class="lead">Time left and progress stay at the top of your screen. Open the island for layers and temperatures.</p>
+      </div>
+    </section>
+    <section class="part" data-scene="agent">
+      <div class="words">
+        <time>13:32</time>
+        <h2>Claude Code is done. Your turn.</h2>
+        <p class="lead">The island turns green when a session is finished, so you don’t have to keep the terminal in view.</p>
+      </div>
+    </section>
+    <section class="part" data-scene="server">
+      <div class="words">
+        <time>18:47</time>
+        <h2>Your media server went down.</h2>
+        <p class="lead">Red after two failed checks in a row. It stays red until you have looked.</p>
+      </div>
+    </section>
+    <section class="part" data-scene="quiet">
+      <div class="words">
+        <time>23:05</time>
+        <h2>Nothing to report.</h2>
+        <p class="lead">When all is well, the island is a small black pill. Or it hides completely.</p>
+      </div>
+    </section>
+  </div>
 
   <section class="wrap addons" id="add-ons" aria-labelledby="add-ons-title">
     <h2 id="add-ons-title">Everything is an add-on</h2>
