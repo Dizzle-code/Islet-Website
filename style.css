@@ -312,6 +312,7 @@ button.round:hover { background: rgb(255 255 255 / .34); }
 
 .rest { margin-top: 64px; font-size: 26px; letter-spacing: -.02em; }
 .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; margin-top: 22px; }
+.three { grid-template-columns: repeat(3, 1fr); }
 .double { grid-column: span 2; }
 .shot { height: 176px; padding: 26px 24px; border-radius: 28px; color: #fff; background: #000; font-size: 12px; line-height: 1.25; margin-bottom: 14px; }
 .shot.glass {

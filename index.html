@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Islet: a Dynamic Island for your Mac</title>
-<meta name="description" content="Islet sits at the top of your Mac's screen and shows what your 3D printer, home servers and coding agents are doing. Free and open source.">
+<meta name="description" content="Islet sits at the top of your Mac's screen and shows what your 3D printer, home servers and coding agents are doing. Try the free demo.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
@@ -12,9 +12,9 @@
 <meta name="theme-color" content="#1b1d1f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="style.css">
-<script src="download.js" defer></script>
-<script src="island.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="download.js?v=2" defer></script>
+<script src="island.js?v=2" defer></script>
 </head>
 <body>
 
@@ -50,13 +50,13 @@
     <a class="wide" href="#install">Install</a>
   </nav>
   <div>
-    <a href="https://github.com/Dizzle-code/Islet">GitHub</a>
+    <a href="https://github.com/Dizzle-code/Islet-Website/issues">Feedback</a>
     <time class="wide" id="clock"></time>
   </div>
 </header>
 
 <!-- Filled by island.js. Not inside the bar: its blur would hide the page from the island's glass. -->
-<div class="island" id="island" data-phase="running" role="region" aria-label="Islet demo with sample data">
+<div class="island" id="island" data-phase="running" role="region" aria-label="The island with sample data">
   <button class="pill" id="pill" aria-expanded="false" aria-controls="open"></button>
   <div class="open" id="open" inert></div>
 </div>
@@ -84,12 +84,12 @@
         <h1><span>Your print is done.</span> <span>You didn’t have to check.</span></h1>
         <p class="lead">Islet is a Dynamic Island for your Mac. It keeps an eye on your 3D printer, your servers and your coding agents.</p>
         <div class="get" data-get>
-          <a class="button" data-link aria-disabled="true">Download</a>
+          <a class="button" data-link aria-disabled="true">Download free demo</a>
           <button class="button" data-retry hidden>Try again</button>
           <p class="meta" data-meta>Looking up the latest version…</p>
         </div>
-        <noscript><p>The download button needs JavaScript. You can also get the ZIP file from the <a href="https://github.com/Dizzle-code/Islet/releases/latest">latest release on GitHub</a>.</p></noscript>
-        <p class="needs">Free and open source. Needs macOS 14 or later and a Mac with Apple silicon.</p>
+        <noscript><p>The download button needs JavaScript. You can also get the ZIP file from the <a href="https://github.com/Dizzle-code/Islet-Website/releases/latest">latest release on GitHub</a>.</p></noscript>
+        <p class="needs">The demo has Home Server, Now Playing and File Shelf. Needs macOS 14 or later and a Mac with Apple silicon.</p>
       </div>
     </section>
     <section class="part" data-scene="print">
@@ -123,8 +123,32 @@
   </div>
 
   <section class="wrap addons" id="add-ons" aria-labelledby="add-ons-title">
-    <h2 id="add-ons-title">Everything is an add-on</h2>
-    <p>All of them are off at first. Switch on the ones you need. What you see here is sample data.</p>
+    <h2 id="add-ons-title">In the free demo</h2>
+    <p>Three add-ons, all of them off at first. Switch on the ones you need. What you see here is sample data.</p>
+    <div class="panels">
+      <article class="panel dusk">
+        <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
+        <div class="about">
+          <h3>Home Server</h3>
+          <p>Asks your servers whether they are still there.</p>
+          <ul>
+            <li>Also reads an Uptime Kuma status page</li>
+            <li>Red after two failed checks in a row</li>
+            <li>Two services in the demo</li>
+          </ul>
+        </div>
+        <div class="shot glass" data-widget="demoServer" data-wide aria-hidden="true"></div>
+      </article>
+    </div>
+    <ul class="tiles">
+      <li class="double"><div class="shot" data-widget="music" data-wide aria-hidden="true"></div><h3>Now Playing</h3><p>Apple Music and Spotify. Spotify is not tested yet.</p></li>
+      <li class="double"><div class="shot" data-widget="shelf" data-wide aria-hidden="true"></div><h3>File Shelf</h3><p>Drag files in, drag them out later.</p></li>
+    </ul>
+  </section>
+
+  <section class="wrap addons" id="full" aria-labelledby="full-title">
+    <h2 id="full-title">Only in the full version</h2>
+    <p>The full version is not available for download at the moment.</p>
     <div class="panels">
       <article class="panel morning">
         <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
@@ -138,19 +162,6 @@
           </ul>
         </div>
         <div class="shot glass" data-widget="printer" data-wide aria-hidden="true"></div>
-      </article>
-      <article class="panel dusk">
-        <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
-        <div class="about">
-          <h3>Home Server</h3>
-          <p>Asks your servers whether they are still there.</p>
-          <ul>
-            <li>Taller bars are slower answers</li>
-            <li>Red after two failed checks in a row</li>
-            <li>Works with any TCP port</li>
-          </ul>
-        </div>
-        <div class="shot glass" data-widget="server" data-wide aria-hidden="true"></div>
       </article>
       <article class="panel night">
         <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
@@ -167,20 +178,18 @@
       </article>
     </div>
     <h3 class="rest">And for the rest of the day</h3>
-    <ul class="tiles">
-      <li class="double"><div class="shot" data-widget="music" data-wide aria-hidden="true"></div><h3>Now Playing</h3><p>Apple Music and Spotify. Spotify is not tested yet.</p></li>
+    <ul class="tiles three">
       <li><div class="shot" data-widget="calendar" aria-hidden="true"></div><h3>Calendar</h3><p>Your next events.</p></li>
       <li><div class="shot" data-widget="weather" aria-hidden="true"></div><h3>Weather</h3><p>For a place you choose.</p></li>
-      <li><div class="shot" data-widget="system" aria-hidden="true"></div><h3>System Monitor</h3><p>Processor, memory, disk.</p></li>
-      <li><div class="shot" data-widget="pomodoro" aria-hidden="true"></div><h3>Pomodoro</h3><p>Focus and breaks in turn.</p></li>
       <li><div class="shot" data-widget="timer" aria-hidden="true"></div><h3>Timer</h3><p>One click to start.</p></li>
-      <li><div class="shot" data-widget="shelf" aria-hidden="true"></div><h3>File Shelf</h3><p>Drag files in, drag them out later.</p></li>
+      <li><div class="shot" data-widget="pomodoro" aria-hidden="true"></div><h3>Pomodoro</h3><p>Focus and breaks in turn.</p></li>
+      <li class="double"><div class="shot" data-widget="system" data-wide aria-hidden="true"></div><h3>System Monitor</h3><p>Processor, memory, disk.</p></li>
     </ul>
   </section>
 
   <section class="wrap store" id="store" aria-labelledby="store-title">
     <h2 id="store-title">Something missing? Install it.</h2>
-    <p>The Add-on Store has what others built. Try it here: install one and watch the island at the top of this page.</p>
+    <p>The full version has an Add-on Store with what others built. Try it here: install one and watch the island at the top of this page.</p>
     <div class="panels">
       <article class="panel noon">
         <svg class="land" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><use href="#land"/></svg>
@@ -211,7 +220,7 @@
       <article class="build">
         <div>
           <h3>Or build your own</h3>
-          <p>An add-on is one small JavaScript file and a description. Try it on your Mac, then open a pull request to share it with everyone.</p>
+          <p>An add-on is one small JavaScript file and a description. Open a pull request to share it with everyone.</p>
           <a class="button" href="https://github.com/Dizzle-code/Islet-Addons">How to submit</a>
         </div>
         <pre tabindex="0" aria-label="Example of an add-on"><code>async function refresh(islet) {
@@ -230,26 +239,26 @@
   <section class="install" id="install" aria-labelledby="install-title">
     <div class="wrap">
       <p class="started" id="started" hidden></p>
-      <h2 id="install-title" tabindex="-1">macOS will block Islet the first time</h2>
-      <p class="why">Apple has not checked Islet (it is not notarized), so you have to allow it once yourself. That takes three steps.</p>
+      <h2 id="install-title" tabindex="-1">macOS will block Islet Demo the first time</h2>
+      <p class="why">Apple has not checked the app (it is not notarized), so you have to allow it once yourself. That takes three steps.</p>
       <details id="steps">
       <summary>Show the steps</summary>
       <ol class="steps">
         <li>
           <div class="scene drag" aria-hidden="true">
-            <span><img src="assets/icon-256.png" alt="" width="88" height="88">Islet</span>
+            <span><img src="assets/icon-256.png" alt="" width="88" height="88">Islet Demo</span>
             <svg class="arrow" viewBox="0 0 60 24"><path d="M2 12h52m-9-9 9 9-9 9"/></svg>
             <span><svg class="folder" viewBox="0 0 88 88"><path class="back" d="M8 24a6 6 0 0 1 6-6h19l8 8h33a6 6 0 0 1 6 6v36H8z"/><path class="front" d="M8 34h72v32a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/></svg>Applications</span>
           </div>
           <h3>Unzip and move it</h3>
-          <p>Double-click the ZIP file and drag Islet into Applications.</p>
+          <p>Double-click the ZIP file and drag Islet Demo into Applications.</p>
         </li>
         <li>
           <div class="scene" aria-hidden="true">
             <div class="alert">
               <svg viewBox="0 0 24 24"><use href="#i-alert"/></svg>
-              <b>“Islet” Not Opened</b>
-              <small>Apple could not verify that “Islet” is free of malware.</small>
+              <b>“Islet Demo” Not Opened</b>
+              <small>Apple could not verify that “Islet Demo” is free of malware.</small>
               <span class="key">Done</span><span>Move to Trash</span>
             </div>
           </div>
@@ -261,22 +270,21 @@
             <div class="settings">
               <b>Privacy &amp; Security</b>
               <div><i></i><i></i><i></i></div>
-              <p><small>“Islet” was blocked to protect your Mac.</small><span class="key">Open Anyway</span></p>
+              <p><small>“Islet Demo” was blocked to protect your Mac.</small><span class="key">Open Anyway</span></p>
             </div>
           </div>
           <h3>Click “Open Anyway”</h3>
           <p>It is in System Settings &gt; Privacy &amp; Security, further down. Confirm with your password or Touch ID.</p>
         </li>
       </ol>
-      <p class="then">Islet has no Dock icon. Look at the top of your screen and in the menu bar, then switch on your first add-on.</p>
+      <p class="then">Islet Demo has no Dock icon. Look at the top of your screen and in the menu bar, then switch on your first add-on.</p>
       </details>
       <div class="again">
         <div class="get" data-get>
-          <a class="button dark" data-link aria-disabled="true">Download</a>
+          <a class="button dark" data-link aria-disabled="true">Download free demo</a>
           <button class="button dark" data-retry hidden>Try again</button>
           <p class="meta" data-meta>Looking up the latest version…</p>
         </div>
-        <p>Rather not allow it? <a href="https://github.com/Dizzle-code/Islet">Read the source code</a> and <a href="https://github.com/Dizzle-code/Islet#build-and-run">build it yourself</a>.</p>
       </div>
       <p class="sum" id="sum" hidden>SHA-256 of the ZIP file, to compare: <code></code></p>
     </div>
@@ -295,10 +303,9 @@
     <div>
       <h3>What is not tested yet</h3>
       <ul>
-        <li><b>A running print.</b> Only checked with a simulated one. A finished print was checked with a real printer</li>
+        <li><b>Uptime Kuma</b> with a real installation. Only checked with a simulated one</li>
         <li><b>Macs with a notch.</b> The layout exists, but was only checked with rendered images</li>
         <li><b>Spotify</b> with the real app</li>
-        <li><b>Codex</b> with a real installation</li>
       </ul>
     </div>
   </section>
@@ -308,8 +315,7 @@
   <div class="wrap">
     <img src="assets/icon-256.png" alt="" width="56" height="56" loading="lazy">
     <ul>
-      <li><a href="https://github.com/Dizzle-code/Islet">Source code on GitHub</a></li>
-      <li><a href="https://github.com/Dizzle-code/Islet/blob/main/LICENSE">MIT License</a></li>
+      <li><a href="https://github.com/Dizzle-code/Islet-Website/issues">Feedback on GitHub</a></li>
       <li><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></li>
       <li><a href="privacy.html">Privacy policy</a></li>
     </ul>

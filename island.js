@@ -103,6 +103,12 @@
       return wide ? `<div class="grid3">${list.join("")}</div>`
         : heading(`${isDown ? 2 : 3} of 3 online`, "1 more in Home Server") + list.slice(0, 2).join("");
     },
+    /// The free demo watches two services.
+    demoServer: wide => {
+      const list = servers.slice(0, 2).map(entry => server(entry, wide ? 44 : 16, false)).join("");
+      return wide ? `<div class="grid3" style="grid-template-columns: repeat(2, 1fr)">${list}</div>`
+        : heading("2 of 2 online", "Home Server") + list;
+    },
     claude: wide => agent("claude", "Claude Code", wide),
     codex: wide => agent("codex", "Codex", wide),
     music: (wide, isLive) => {

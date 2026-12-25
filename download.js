@@ -1,8 +1,8 @@
 // Points every download button at the ZIP file of the latest release.
 {
-  const API = "https://api.github.com/repos/Dizzle-code/Islet/releases/latest";
-  const FILES = "https://github.com/Dizzle-code/Islet/releases/download/";
-  const KEY = "islet.release";
+  const API = "https://api.github.com/repos/Dizzle-code/Islet-Website/releases/latest";
+  const FILES = "https://github.com/Dizzle-code/Islet-Website/releases/download/";
+  const KEY = "islet.demo";
   // GitHub answers only 60 requests per hour and address without a login.
   const MAX_AGE = 10 * 60 * 1000;
 
