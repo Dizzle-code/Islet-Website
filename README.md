@@ -8,6 +8,7 @@ python3 -m http.server 8737 --bind 127.0.0.1   # then open http://localhost:8737
 ```
 
 - `index.html`: all texts, the symbols and the drawing at the top
+- `privacy.html`: the privacy policy. Fill in the two marked placeholders before publishing
 - `style.css`: light and dark mode, the island's look and springs
 - `island.js`: the island and the add-on pictures, with made-up data
 - `download.js`: asks GitHub for the latest release and points the buttons at its ZIP file.
